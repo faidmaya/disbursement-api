@@ -1,0 +1,71 @@
+openapi: 3.0.0
+info:
+  title: Disbursement API
+  version: '1.0'
+paths:
+  /auth/login:
+    post:
+      summary: Login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: OK
+  /auth/refresh:
+    post:
+      summary: Refresh access token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refresh_token:
+                  type: string
+      responses:
+        '200':
+          description: OK
+  /disbursements:
+    post:
+      summary: Create disbursement
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDisbursementRequest'
+      responses:
+        '201':
+          description: Created
+    get:
+      summary: List disbursements
+      responses:
+        '200':
+          description: OK
+components:
+  schemas:
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+    CreateDisbursementRequest:
+      type: object
+      properties:
+        recipient_name:
+          type: string
+        account_number:
+          type: string
+        bank_name:
+          type: string
+        amount:
+          type: integer
